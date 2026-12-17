@@ -503,3 +503,6 @@ footer .container { padding: 26px 18px 20px; }
 .lock-card input:focus { outline: none; border-color: var(--red); }
 .lock-err { color: #c0392b; font-size: 12.5px; min-height: 18px; margin: 8px 0 10px; }
 .lock-card .btn { width: 100%; }
+
+/* ================ 图标（inline SVG）统一尺寸 ================ */
+.ic svg, .search-ic svg, .guide-badge svg, .guide-ic svg, .big svg { display: block; }

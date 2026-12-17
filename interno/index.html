@@ -7,7 +7,7 @@
   <title>昌盛 CHANG SHENG · 内部点单 (Uso interno)</title>
   <meta name="description" content="昌盛 CHANG SHENG — Pide desde tu mesa. Menú completo, precios y pedido directo por WhatsApp." />
   <link rel="stylesheet" href="css/site.css?v=8" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥢</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23C8102E'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23ffffff'>昌</text></svg>" />
 </head>
 <body>
 
@@ -42,7 +42,7 @@
   <!-- 内部点单工具条：顶部直接填桌号 -->
   <div class="internal-bar">
     <div class="container internal-bar-inner">
-      <span class="ib-title">🍽️ 内部点单 <small>Uso interno</small></span>
+      <span class="ib-title">内部点单 <small>Uso interno</small></span>
       <label class="ib-table" for="custTable">Mesa
         <input id="custTable" type="number" min="1" step="1" inputmode="numeric" placeholder="Nº" />
       </label>
@@ -60,7 +60,7 @@
   <!-- 菜品搜索 -->
   <div class="container search-wrap">
     <div class="search-box">
-      <span class="search-ic" aria-hidden="true">🔍</span>
+      <span class="search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></span>
       <input id="siteSearch" type="search" placeholder="Buscar plato por nombre…" aria-label="Buscar plato" autocomplete="off" enterkeyhint="search" />
       <button type="button" id="searchClearBtn" class="search-clear hidden" aria-label="Limpiar búsqueda">✕</button>
     </div>
@@ -73,7 +73,7 @@
       Cargando menú…
     </div>
     <div id="errorBox" class="error-box hidden">
-      <p>😥 No se pudo cargar el menú en este momento.</p>
+      <p>No se pudo cargar el menú en este momento.</p>
       <p id="errorMsg" class="small muted"></p>
       <button class="btn btn-red" onclick="location.reload()">Reintentar</button>
     </div>
@@ -91,12 +91,12 @@
   <div id="overlay" class="overlay"></div>
   <aside id="cartDrawer" class="cart-drawer" aria-label="Carrito de compras">
     <div class="cart-head">
-      <h2>🧾 Pedido (内部)</h2>
+      <h2>Pedido (内部)</h2>
       <button id="cartClose" class="cart-close" aria-label="Cerrar">✕</button>
     </div>
     <div class="cart-body">
       <div id="cartEmpty" class="cart-empty">
-        <div class="big">🍽️</div>
+        <div class="big"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></div>
         Tu carrito está vacío.<br />Agrega algunos platos del menú.
       </div>
       <div id="cartLines"></div>
@@ -115,8 +115,8 @@
             <div class="total-line"><span>Subtotal</span><b id="cartSubtotalText">$0</b></div>
             <div class="total-line grand"><span>Total</span><b id="cartTotalText">$0</b></div>
           </div>
-          <button id="waOrderBtn" class="btn btn-green btn-block" type="button">💬 Enviar pedido a cocina</button>
-          <button id="clearOrderBtn" class="btn btn-ghost btn-block" type="button" style="margin-top:8px;">🧹 Vaciar pedido / 清空当前单</button>
+          <button id="waOrderBtn" class="btn btn-green btn-block" type="button">Enviar pedido a cocina</button>
+          <button id="clearOrderBtn" class="btn btn-ghost btn-block" type="button" style="margin-top:8px;">Vaciar pedido / 清空当前单</button>
           <p class="small muted" style="text-align:center;margin:8px 0 0;" id="orderNoteText"></p>
         </div>
       </div>

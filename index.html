@@ -6,7 +6,7 @@
   <title>昌盛 CHANG SHENG · Comida China</title>
   <meta name="description" content="昌盛 CHANG SHENG — Comida china auténtica. Pide por WhatsApp y retira o recibe en tu casa." />
   <link rel="stylesheet" href="css/site.css?v=4" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥢</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23C8102E'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23ffffff'>昌</text></svg>" />
 </head>
 <body>
 
@@ -55,7 +55,7 @@
       <p class="sub-zh">中华美食 · 新鲜现做 · 欢迎品尝</p>
       <div class="orn-divider" aria-hidden="true"><span></span><i>◆</i><span></span></div>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="#menu">Ver el menú 🍜</a>
+        <a class="btn btn-gold" href="#menu">Ver el menú</a>
         <a class="btn btn-outline" id="heroWaBtn" href="https://wa.me/56954663415" target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </div>
     </div>
@@ -71,7 +71,7 @@
   <!-- 菜品搜索 -->
   <div class="container search-wrap">
     <div class="search-box">
-      <span class="search-ic" aria-hidden="true">🔍</span>
+      <span class="search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></span>
       <input id="siteSearch" type="search" placeholder="Buscar plato por nombre…" aria-label="Buscar plato" autocomplete="off" enterkeyhint="search" />
       <button type="button" id="searchClearBtn" class="search-clear hidden" aria-label="Limpiar búsqueda">✕</button>
     </div>
@@ -84,7 +84,7 @@
       Cargando menú…
     </div>
     <div id="errorBox" class="error-box hidden">
-      <p>😥 No se pudo cargar el menú en este momento.</p>
+      <p>No se pudo cargar el menú en este momento.</p>
       <p id="errorMsg" class="small muted"></p>
       <button class="btn btn-red" onclick="location.reload()">Reintentar</button>
     </div>
@@ -97,17 +97,17 @@
       <div class="cat-head"><h2>¿Cómo pedir?</h2><span class="zh">如何下单</span></div>
       <div class="info-grid">
         <div class="info-card">
-          <div class="ic">🥢</div>
+          <div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></div>
           <h3>1 · Elige tus platos</h3>
           <p>Agrega los platos que quieras al carrito tocando <b>+ Agregar</b>.</p>
         </div>
         <div class="info-card">
-          <div class="ic">🧾</div>
+          <div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5zM19 19.09H5V4.91h14v14.18zM6 15h12v2H6zm0-4h12v2H6zm0-4h12v2H6z"/></svg></div>
           <h3>2 · Revisa tu carrito</h3>
           <p>Toca el botón del carrito, revisa cantidades y escribe tu nombre, dirección y notas.</p>
         </div>
         <div class="info-card">
-          <div class="ic">💬</div>
+          <div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></div>
           <h3>3 · Confirma por WhatsApp</h3>
           <p>Tu pedido se envía directo a nuestro WhatsApp y te confirmamos al instante.</p>
         </div>
@@ -120,20 +120,20 @@
       <div class="cat-head"><h2>Contacto</h2><span class="zh">联系我们</span></div>
       <div class="info-grid">
         <div class="info-card">
-          <div class="ic">📍</div>
+          <div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c1.38 0 2.5-1.12 2.5-2.5S13.38 6.5 12 6.5 9.5 7.62 9.5 9s1.12 2.5 2.5 2.5z"/></svg></div>
           <h3>Dirección / Retiro</h3>
           <p id="contactAddress">—</p>
           <p id="contactMapWrap" class="hidden" style="margin:8px 0 0;">
-            <a id="contactMapLink" href="#" target="_blank" rel="noopener" style="font-weight:700;">🗺️ Cómo llegar · Google Maps</a>
+            <a id="contactMapLink" href="#" target="_blank" rel="noopener" style="font-weight:700;">Cómo llegar · Google Maps</a>
           </p>
         </div>
         <div class="info-card">
-          <div class="ic">🕐</div>
+          <div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div>
           <h3>Horario</h3>
           <p id="contactHours">—</p>
         </div>
         <div class="info-card">
-          <div class="ic">💬</div>
+          <div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></div>
           <h3>WhatsApp</h3>
           <p><a id="contactWa" href="https://wa.me/56954663415" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
         </div>
@@ -149,7 +149,7 @@
           <div class="zh">昌盛 CHANG SHENG</div>
           <p class="footer-sub">Comida china auténtica · Santiago, Chile</p>
         </div>
-        <a class="btn btn-green" id="footWaBtn" href="https://wa.me/56954663415" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+        <a class="btn btn-green" id="footWaBtn" href="https://wa.me/56954663415" target="_blank" rel="noopener">Pedir por WhatsApp</a>
       </div>
       <div class="copyright">
         <span>© <span id="year"></span> 昌盛 CHANG SHENG. Todos los derechos reservados.</span>
@@ -169,12 +169,12 @@
   <div id="overlay" class="overlay"></div>
   <aside id="cartDrawer" class="cart-drawer" aria-label="Carrito de compras">
     <div class="cart-head">
-      <h2>🛒 Tu pedido</h2>
+      <h2>Tu pedido</h2>
       <button id="cartClose" class="cart-close" aria-label="Cerrar">✕</button>
     </div>
     <div class="cart-body">
       <div id="cartEmpty" class="cart-empty">
-        <div class="big">🍽️</div>
+        <div class="big"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></div>
         Tu carrito está vacío.<br />Agrega algunos platos del menú.
       </div>
       <div id="cartLines"></div>
@@ -189,21 +189,26 @@
           <div class="field hidden" id="numField">
             <label for="custNum">Número de pedido</label>
             <input id="custNum" type="text" readonly placeholder="—" value="" />
-            <p class="small muted" style="margin:4px 0 0;">Te damos un número al enviar el pedido por WhatsApp. Anótalo y dilo al retirar. 😊</p>
+            <p class="small muted" style="margin:4px 0 0;">Te damos un número al enviar el pedido por WhatsApp. Anótalo y dilo al retirar.</p>
           </div>
           <div class="field">
             <label>Tipo de pedido</label>
             <div class="radio-row">
-              <div class="radio-chip active" data-type="retiro">🛍️ Retiro en local</div>
-              <div class="radio-chip" data-type="despacho">🛵 Despacho a domicilio</div>
+              <div class="radio-chip active" data-type="retiro">Retiro en local</div>
+              <div class="radio-chip" data-type="despacho">Despacho a domicilio</div>
             </div>
           </div>
           <div class="field" id="addrField">
             <label id="addrLabel" for="custAddr">Dirección de entrega *</label>
             <textarea id="custAddr" rows="2" placeholder="Ej: Av. Providencia 1234, depto 5, Santiago"></textarea>
             <div style="margin-top:9px;">
-              <button type="button" class="loc-btn" id="locBtn">📍 Usar mi ubicación actual</button>
+              <button type="button" class="loc-btn" id="locBtn">Usar mi ubicación actual</button>
               <p class="small muted" id="locStatus" style="margin:5px 0 0;line-height:1.5;"></p>
+            </div>
+            <div style="margin-top:9px;">
+              <label for="custLocUrl">Enlace de ubicación (opcional)</label>
+              <input id="custLocUrl" type="url" inputmode="url" autocomplete="off" placeholder="Pega aquí tu enlace de Google Maps (opcional)" />
+              <p class="small muted" style="margin:4px 0 0;line-height:1.5;">Si no usas la ubicación automática, puedes pegar un enlace de Google Maps o describir bien tu dirección.</p>
             </div>
           </div>
           <div class="field">
@@ -217,7 +222,7 @@
             <span>Total a pagar</span>
             <b id="cartTotalText">$0</b>
           </div>
-          <button id="waOrderBtn" class="btn btn-green btn-block" type="button">💬 Enviar pedido por WhatsApp</button>
+          <button id="waOrderBtn" class="btn btn-green btn-block" type="button">Enviar pedido por WhatsApp</button>
           <p class="small muted" style="text-align:center;margin:8px 0 0;" id="orderNoteText"></p>
         </div>
       </div>
@@ -229,7 +234,7 @@
     <div class="guide-card">
       <button type="button" id="guideClose" class="guide-x" aria-label="Cerrar">✕</button>
       <div class="guide-head">
-        <span class="guide-badge" aria-hidden="true">🥢</span>
+        <span class="guide-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></span>
         <div class="guide-title">
           <h2>¿Cómo hacer tu pedido?</h2>
           <p>Retiro en local · Despacho a domicilio</p>
@@ -237,14 +242,14 @@
       </div>
       <div class="guide-body">
         <div class="guide-opt">
-          <span class="guide-ic" aria-hidden="true">🛍️</span>
+          <span class="guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 4c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2zm2-6c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm4 6c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2z"/></svg></span>
           <div class="guide-opt-txt">
             <b>Retiro en local</b>
             <p>Agrega tus platos al carrito y elige <b>Retiro</b>. Verás el total y tu Nº de pedido para retirar cuando esté listo.</p>
           </div>
         </div>
         <div class="guide-opt">
-          <span class="guide-ic" aria-hidden="true">🛵</span>
+          <span class="guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M19 7c0-1.1-.9-2-2-2h-3v2h3v2.65L13.52 14H10V9H6c-2.21 0-4 1.79-4 4v3h2c0 1.66 1.34 3 3 3s3-1.34 3-3h4.48L19 10.35V7zM7 17c-.55 0-1-.45-1-1h2c0 .55-.45 1-1 1zm10 0c-.55 0-1-.45-1-1h2c0 .55-.45 1-1 1z"/></svg></span>
           <div class="guide-opt-txt">
             <b>Despacho a domicilio</b>
             <p>Elige <b>Despacho</b>, escribe tu dirección y comparte tu ubicación. El total te lo confirmamos por WhatsApp.</p>

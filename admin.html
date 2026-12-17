@@ -5,9 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>昌盛 CHANG SHENG · 管理后台</title>
   <link rel="stylesheet" href="css/admin.css?v=8" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='11' fill='%23b0232a'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.8'%3E%3Crect x='17' y='10' width='14' height='10' rx='2'/%3E%3Crect x='14' y='23' width='20' height='14' rx='2'/%3E%3C/g%3E%3C/svg%3E" />
 </head>
 <body>
+
+  <!-- 线性图标集：内联 SVG symbols，供页面内 <use> 引用 -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden;">
+    <symbol id="ico-logo" viewBox="0 0 48 48">
+      <rect x="2" y="2" width="44" height="44" rx="11" fill="currentColor"/>
+      <g fill="none" stroke="#fff" stroke-width="2.8">
+        <rect x="17" y="10" width="14" height="10" rx="2"/>
+        <rect x="14" y="23" width="20" height="14" rx="2"/>
+      </g>
+    </symbol>
+    <symbol id="ico-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="9" ry="3"/>
+      <path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/>
+      <path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>
+    </symbol>
+    <symbol id="ico-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 6h12M8 12h12M8 18h12"/>
+      <path d="M4 6h.01M4 12h.01M4 18h.01"/>
+    </symbol>
+    <symbol id="ico-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 8h12l-1.4 11.2a2 2 0 0 1-2 1.8H9.4a2 2 0 0 1-2-1.8L6 8z"/>
+      <path d="M5 8h14"/>
+      <path d="M12 8l1.5-5h3"/>
+    </symbol>
+    <symbol id="ico-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9l1.5-4.5h13L20 9"/>
+      <path d="M4 9h16"/>
+      <path d="M5.5 9v11h13V9"/>
+      <path d="M9.5 20v-5.5h5V20"/>
+    </symbol>
+    <symbol id="ico-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/>
+    </symbol>
+    <symbol id="ico-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3v16a2 2 0 0 0 2 2h16"/>
+      <path d="M18 17V9M13 17V5M8 17v-3"/>
+    </symbol>
+    <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 7v14"/>
+      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+    </symbol>
+    <symbol id="ico-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+    </symbol>
+    <symbol id="ico-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+      <path d="M7 2v20"/>
+      <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
+    </symbol>
+    <symbol id="ico-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+      <path d="M3 6h18"/>
+      <path d="M16 10a4 4 0 0 1-8 0"/>
+    </symbol>
+    <symbol id="ico-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+      <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/>
+      <path d="M7 3v4a1 1 0 0 0 1 1h7"/>
+    </symbol>
+    <symbol id="ico-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z"/>
+      <path d="M14.5 7.5l3 3"/>
+    </symbol>
+    <symbol id="ico-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+      <path d="M3 3v5h5"/>
+    </symbol>
+    <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+      <path d="M21 3v5h-5"/>
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+      <path d="M8 16H3v5"/>
+    </symbol>
+    <symbol id="ico-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <circle cx="8.5" cy="9.5" r="1.5"/>
+      <path d="M21 15l-4.5-4.5L7 20"/>
+    </symbol>
+    <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+  </svg>
 
   <!-- 顶部 -->
   <header class="admin-top">
@@ -31,7 +113,7 @@
     <!-- 未配置 Supabase 时的说明 -->
     <section id="setupPanel" class="hidden">
       <div class="card">
-        <h2>🔧 第一步：连接数据库（只需一次）</h2>
+        <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-db"></use></svg> 第一步：连接数据库（只需一次）</h2>
         <p class="hint">管理后台需要连接 Supabase 云数据库才能保存你的修改。请按以下步骤操作：</p>
         <ol class="setup-steps">
           <li>打开 <b>https://supabase.com</b>，用邮箱免费注册并登录。</li>
@@ -48,7 +130,7 @@
     <!-- 登录 -->
     <section id="authPanel" class="auth-box hidden">
       <div class="auth-card">
-        <div class="logo">🥡</div>
+        <div class="logo"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#ico-logo"></use></svg></div>
         <h1>管理后台登录</h1>
         <p class="sub">CHANG SHENG · 昌盛</p>
         <div class="field">
@@ -67,23 +149,23 @@
     <!-- 管理主界面 -->
     <section id="mainPanel" class="hidden">
       <div class="tabs">
-        <button class="tab active" data-tab="menu">🍜 菜单管理</button>
-        <button class="tab" data-tab="drinks">🥤 饮料价格</button>
-        <button class="tab" data-tab="settings">🏪 店铺设置</button>
-        <button class="tab" data-tab="num">🔢 取餐号</button>
-        <button class="tab" data-tab="stats">📊 访问统计</button>
-        <button class="tab" data-tab="help">📖 使用说明</button>
+        <button class="tab active" data-tab="menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-list"></use></svg>菜单管理</button>
+        <button class="tab" data-tab="drinks"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-cup"></use></svg>饮料价格</button>
+        <button class="tab" data-tab="settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-store"></use></svg>店铺设置</button>
+        <button class="tab" data-tab="num"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-hash"></use></svg>取餐号</button>
+        <button class="tab" data-tab="stats"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart"></use></svg>访问统计</button>
+        <button class="tab" data-tab="help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-book"></use></svg>使用说明</button>
       </div>
 
       <!-- 菜单管理 -->
       <div class="tab-panel" data-panel="menu">
         <div class="scope-bar">
-          <button type="button" class="scope-btn active" id="scopeTakeoutBtn">🍜 外卖菜单</button>
-          <button type="button" class="scope-btn" id="scopeDineinBtn">🍽️ 堂食专属（只显示在堂食链接）</button>
+          <button type="button" class="scope-btn active" id="scopeTakeoutBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-bag"></use></svg>外卖菜单</button>
+          <button type="button" class="scope-btn" id="scopeDineinBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-utensils"></use></svg>堂食专属（只显示在堂食链接）</button>
         </div>
         <p class="hint" id="scopeHint" style="margin:-4px 0 14px;">正在管理：外卖菜单（顾客外卖站显示；堂食站也会显示）。</p>
         <div class="card">
-          <h2>📂 分类管理</h2>
+          <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-folder"></use></svg> 分类管理</h2>
           <p class="hint">分类 = 菜单上的分区（如 Entradas / Sopas）。名称填西班牙语，中文名可选。</p>
           <div style="overflow-x:auto;">
             <table class="tbl">
@@ -107,11 +189,11 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
             <div>
-              <h2>🍽️ 菜品管理</h2>
+              <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-utensils"></use></svg> 菜品管理</h2>
               <p class="hint">价格单位为智利比索 CLP，填整数（如 4500 = $4.500）。</p>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <input id="dishSearch" type="search" placeholder="🔍 快速查找（西语/中文名）…" aria-label="快速查找菜品" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;width:200px;min-width:150px;" />
+              <input id="dishSearch" type="search" placeholder="快速查找（西语/中文名）…" aria-label="快速查找菜品" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;width:200px;min-width:150px;" />
               <select id="dishFilter" style="padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;">
                 <option value="">全部分类</option>
               </select>
@@ -142,7 +224,7 @@
       <!-- 饮料价格（堂食 / 外卖） -->
       <div class="tab-panel hidden" data-panel="drinks">
         <div class="card">
-          <h2>🥤 饮料价格（堂食 / 外卖）</h2>
+          <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-cup"></use></svg> 饮料价格（堂食 / 外卖）</h2>
           <p class="hint">这里分开管理饮料：<b>外卖价</b>用于顾客外卖站，<b>堂食价</b>用于内部堂食点单站。堂食价留空 = 自动跟外卖价一样。<b>改完自动保存、立刻生效</b>，不用改代码、不用改数据库。</p>
           <p id="drinkMsg" class="small muted" style="margin:0 0 10px;"></p>
           <div style="overflow-x:auto;">
@@ -166,7 +248,7 @@
       <!-- 店铺设置 -->
       <div class="tab-panel hidden" data-panel="settings">
         <div class="card" style="max-width:760px;">
-          <h2>🏪 店铺设置</h2>
+          <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-store"></use></svg> 店铺设置</h2>
           <p class="hint">这些信息会显示在顾客网站的联系区、下单提示和 WhatsApp 消息里。</p>
           <form id="settingsForm" class="form-grid">
             <div>
@@ -191,10 +273,10 @@
             </div>
             <div class="full">
               <label>顶部公告 <small>(可留空；例如节日通知或今日特价，西班牙语)</small></label>
-              <textarea id="set_announcement" rows="2" placeholder="Ej: Hoy arroz chaufa a mitad de precio 🎉"></textarea>
+              <textarea id="set_announcement" rows="2" placeholder="Ej: Hoy arroz chaufa a mitad de precio"></textarea>
             </div>
             <div class="full form-actions">
-              <button class="btn btn-primary" type="submit">💾 保存设置</button>
+              <button class="btn btn-primary" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-save"></use></svg>保存设置</button>
             </div>
           </form>
         </div>
@@ -203,7 +285,7 @@
       <!-- 取餐号管理 -->
       <div class="tab-panel hidden" data-panel="num">
         <div class="card" style="max-width:720px;">
-          <h2>🔢 取餐号</h2>
+          <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-hash"></use></svg> 取餐号</h2>
           <p class="hint">顾客自取下单时<b>自动取号</b>。这里用来<b>查看当前发到几号</b>，以及号码偶尔跳号时<b>手动纠正</b>（改成指定号码或重置）。</p>
           <div class="stat-cards">
             <div class="stat-card"><div class="num" id="numCurrent">—</div><div class="lbl">当前已发到</div></div>
@@ -214,11 +296,11 @@
               <label>手动改成号码 # <small>(纠正跳号用)</small></label>
               <input id="numSetInput" type="number" min="0" placeholder="例如 5" />
             </div>
-            <button class="btn btn-ghost" id="numSetBtn">✏️ 改成这个号</button>
-            <button class="btn btn-danger" id="numResetBtn">↺ 重置为 0</button>
+            <button class="btn btn-ghost" id="numSetBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-edit"></use></svg>改成这个号</button>
+            <button class="btn btn-danger" id="numResetBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-reset"></use></svg>重置为 0</button>
           </div>
           <div class="form-actions">
-            <button class="btn btn-primary" id="numRefreshBtn">🔄 刷新号码</button>
+            <button class="btn btn-primary" id="numRefreshBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-refresh"></use></svg>刷新号码</button>
           </div>
           <p class="small muted" id="numMsg" style="margin:10px 0 0;"></p>
         </div>
@@ -229,10 +311,10 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
             <div>
-              <h2>📊 访问与下单统计</h2>
+              <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-chart"></use></svg> 访问与下单统计</h2>
               <p class="hint" id="statsHint">从本功能启用后开始统计。访问按“同一个浏览器每天只记 1 次”估算。</p>
             </div>
-            <button class="btn btn-ghost" id="statsRefreshBtn">🔄 刷新</button>
+            <button class="btn btn-ghost" id="statsRefreshBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-refresh"></use></svg>刷新</button>
           </div>
           <p id="statsLoading" class="muted small" style="padding:6px 0;">正在加载…</p>
           <p id="statsError" class="auth-err hidden" style="margin-bottom:10px;"></p>
@@ -250,19 +332,19 @@
       <!-- 使用说明 -->
       <div class="tab-panel hidden" data-panel="help">
         <div class="card">
-          <h2>📖 使用说明</h2>
+          <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-book"></use></svg> 使用说明</h2>
           <ol class="setup-steps">
             <li><b>改菜单：</b>切到“菜单管理”，可以新增/删除分类和菜品、改西语名/中文名/价格/描述/图片、勾选“在售”来下架某道菜（顾客端显示 Agotado）。</li>
             <li><b>编辑菜品快捷键：</b>编辑弹窗里按 <b>回车</b> = 快速保存；<b>备注框</b>按 <b>Ctrl+回车</b> 保存；点“‹ 上一个 / 下一个 ›”（或 <b>Alt+↑/↓</b>）快速切换菜品；Esc/空格 关闭。</li>
             <li><b>快速查找：</b>“菜品管理”右上角搜索框可按西语名或中文名实时过滤。</li>
-            <li><b>堂食专属菜品：</b>「菜单管理」上方切到 <b>🍽️ 堂食专属</b>，用和外卖完全一样的方式新增品类/菜品（可写描述、传图片、回车保存、上/下一道、搜索、拖动排序）；这些内容只显示在堂食链接，外卖站不显示。</li>
-            <li><b>饮料价格：</b>切到“🥤 饮料价格”，同一杯饮料可分别填<b>外卖价</b>和<b>堂食价</b>（堂食价留空就跟外卖价一样）。</li>
+            <li><b>堂食专属菜品：</b>「菜单管理」上方切到 <b>堂食专属</b>，用和外卖完全一样的方式新增品类/菜品（可写描述、传图片、回车保存、上/下一道、搜索、拖动排序）；这些内容只显示在堂食链接，外卖站不显示。</li>
+            <li><b>饮料价格：</b>切到“饮料价格”，同一杯饮料可分别填<b>外卖价</b>和<b>堂食价</b>（堂食价留空就跟外卖价一样）。</li>
             <li><b>改店铺信息：</b>切到“店铺设置”，修改店名、WhatsApp 号码、地址、营业时间和顶部公告，点保存。</li>
             <li><b>改完立刻生效：</b>所有修改保存后，顾客刷新网站就能看到最新内容，无需重新发布代码。</li>
             <li><b>菜品的图片：</b>在“编辑菜品”里粘贴图片网址（https://…）即可显示照片；留空则显示中文占位字。</li>
             <li><b>顾客下单：</b>顾客加购 → 填姓名/地址 → 点按钮自动跳转你的 WhatsApp 并带上订单明细，你直接在 WhatsApp 回复确认即可。</li>
             <li><b>换 WhatsApp 号码：</b>只需在“店铺设置”里改号码，全站和下单跳转会自动更新。</li>
-            <li><b>传菜品图片：</b>编辑菜品时点“🖼️”选择本地图片，或直接把图片/网页图片拖进去，也可粘贴图片网址；上传后自动保存到网站图库。</li>
+            <li><b>传菜品图片：</b>编辑菜品时点上传区域的“选择本地图片”，或直接把图片/网页图片拖进去，也可粘贴图片网址；上传后自动保存到网站图库。</li>
             <li><b>看访问统计：</b>切到“访问统计”看每天/每时段多少人浏览、多少人下单及下单百分比。</li>
           </ol>
         </div>
@@ -275,7 +357,7 @@
     <div class="modal">
       <div class="modal-head">
         <h3 id="dishModalTitle">新增菜品</h3>
-        <button type="button" class="x" id="dishModalClose" aria-label="关闭">✕</button>
+        <button type="button" class="x" id="dishModalClose" aria-label="关闭"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-close"></use></svg></button>
       </div>
       <div class="modal-body">
         <form id="dishForm" class="form-grid">
@@ -314,7 +396,7 @@
             <label>菜品图片 <small>(可选)</small></label>
             <div class="img-upload-row">
               <div id="dishImgDrop" class="dropzone">
-                <div class="dz-icon">🖼️</div>
+                <div class="dz-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-image"></use></svg></div>
                 <div>
                   <p style="margin:0;"><b>点这里选本地图片</b></p>
                   <p class="small muted" style="margin:2px 0 0;">或把图片文件 / 网页里的图片拖进来</p>
@@ -335,7 +417,7 @@
         <button type="button" class="btn btn-ghost" id="dishModalNext" title="下一个菜品（Alt+↓）">下一个 ›</button>
         <button type="button" class="btn btn-ghost" id="dishModalNew">＋ 新增另一道</button>
         <button type="button" class="btn btn-ghost" id="dishModalCancel">取消</button>
-        <button type="button" class="btn btn-primary" id="dishModalSave">💾 保存</button>
+        <button type="button" class="btn btn-primary" id="dishModalSave"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-save"></use></svg>保存</button>
       </div>
     </div>
   </div>

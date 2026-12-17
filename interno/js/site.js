@@ -11,8 +11,8 @@
 
   let tipEnabled = false;     // 是否加 10% 建议小费（智利常见）
   let justSent = false;       // 下单成功后清空购物车并显示感谢语
-  const CART_EMPTY_DEFAULT = '<div class="big">🍽️</div>Tu carrito está vacío.<br />Agrega algunos platos del menú.';
-  const CART_EMPTY_THANKS = '<div class="big">✅</div>¡Pedido enviado por WhatsApp!<br />Gracias 🧡 Si quieres hacer otro pedido, agrega platos de nuevo.';
+  const CART_EMPTY_DEFAULT = '<div class="big"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></div>Tu carrito está vacío.<br />Agrega algunos platos del menú.';
+  const CART_EMPTY_THANKS = '<div class="big">✓</div>¡Pedido enviado por WhatsApp!<br />Gracias. Si quieres hacer otro pedido, agrega platos de nuevo.';
 
   /* ---------------- 访问 / 下单统计 ---------------- */
   function getSessionId() {
@@ -130,7 +130,7 @@
 
     if (!menu.categories.length || !menu.dishes.length) {
       root.innerHTML =
-        '<div class="error-box"><p>🍜 Pronto tendremos el menú disponible.</p>' +
+        '<div class="error-box"><p>Pronto tendremos el menú disponible.</p>' +
         "<p class='small muted'>Estamos preparando nuestros platos. ¡Escríbenos por WhatsApp mientras tanto!</p></div>";
       nav.innerHTML = "";
       return;
@@ -159,7 +159,7 @@
     });
     if (!html) {
       html =
-        '<div class="error-box"><p>🍜 Pronto tendremos el menú disponible.</p>' +
+        '<div class="error-box"><p>Pronto tendremos el menú disponible.</p>' +
         "<p class='small muted'>Estamos preparando nuestros platos.</p></div>";
     }
     root.innerHTML = html;
@@ -203,7 +203,7 @@
     });
     nav.innerHTML = navHtml;
     if (!any) {
-      html = '<div class="no-results"><div class="big">🔍</div><b>Sin resultados</b>' +
+      html = '<div class="no-results"><div class="big"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></div><b>Sin resultados</b>' +
         '<p class="small muted">No encontramos “' + U.escapeHTML(inp.value.trim()) + '”. Prueba con otro nombre o en chino.</p></div>';
     }
     root.innerHTML = html;
@@ -252,7 +252,7 @@
       return '<img src="' + U.escapeHTML(d.image_url) + '" alt="' + U.escapeHTML(d.name_es) + '" loading="lazy" onerror="this.remove()" />';
     }
     const ch = (d.name_zh || "").trim().charAt(0);
-    return '<span class="ph-zh">' + U.escapeHTML(ch || "🥡") + "</span>";
+    return '<span class="ph-zh">' + U.escapeHTML(ch || "餐") + "</span>";
   }
 
   function dishCardHTML(d) {
@@ -318,7 +318,7 @@
           "</div>" +
           '<div class="cart-line-right">' +
           rightPrice +
-          '<button type="button" class="cart-line-remove" data-del="' + U.escapeHTML(it.dishId) + '" aria-label="Quitar">🗑</button>' +
+          '<button type="button" class="cart-line-remove" data-del="' + U.escapeHTML(it.dishId) + '" aria-label="Quitar">✕</button>' +
           "</div></div>"
         );
       })

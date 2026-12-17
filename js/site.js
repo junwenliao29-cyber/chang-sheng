@@ -15,8 +15,8 @@
   };
   let lastOrderNumber = null; // 记住本次取餐号：顾客改单重发时沿用同一号码
   let justSent = false;       // 下单成功后清空购物车并显示感谢语
-  const CART_EMPTY_DEFAULT = '<div class="big">🍽️</div>Tu carrito está vacío.<br />Agrega algunos platos del menú.';
-  const CART_EMPTY_THANKS = '<div class="big">✅</div>¡Pedido enviado por WhatsApp!<br />Gracias 🧡 Si quieres hacer otro pedido, agrega platos de nuevo.';
+  const CART_EMPTY_DEFAULT = '<div class="big"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></div>Tu carrito está vacío.<br />Agrega algunos platos del menú.';
+  const CART_EMPTY_THANKS = '<div class="big">✓</div>¡Pedido enviado por WhatsApp!<br />Gracias. Si quieres hacer otro pedido, agrega platos de nuevo.';
 
   /* ---------------- 访问 / 下单统计 ---------------- */
   function getSessionId() {
@@ -65,8 +65,8 @@
     if (!el) return;
     const base = "Puedes cambiar cantidades o datos y pulsar enviar de nuevo.";
     el.textContent = isRetiro && num
-      ? "✅ Tu pedido se abrió en WhatsApp con tu Nº #" + num + ". " + base
-      : "✅ Tu pedido se abrió en WhatsApp. " + base;
+      ? "✓ Tu pedido se abrió en WhatsApp con tu Nº #" + num + ". " + base
+      : "✓ Tu pedido se abrió en WhatsApp. " + base;
     el.classList.remove("hidden");
   }
 
@@ -143,7 +143,7 @@
 
     if (!menu.categories.length || !menu.dishes.length) {
       root.innerHTML =
-        '<div class="error-box"><p>🍜 Pronto tendremos el menú disponible.</p>' +
+        '<div class="error-box"><p>Pronto tendremos el menú disponible.</p>' +
         "<p class='small muted'>Estamos preparando nuestros platos. ¡Escríbenos por WhatsApp mientras tanto!</p></div>";
       nav.innerHTML = "";
       return;
@@ -172,7 +172,7 @@
     });
     if (!html) {
       html =
-        '<div class="error-box"><p>🍜 Pronto tendremos el menú disponible.</p>' +
+        '<div class="error-box"><p>Pronto tendremos el menú disponible.</p>' +
         "<p class='small muted'>Estamos preparando nuestros platos.</p></div>";
     }
     root.innerHTML = html;
@@ -216,7 +216,7 @@
     });
     nav.innerHTML = navHtml;
     if (!any) {
-      html = '<div class="no-results"><div class="big">🔍</div><b>Sin resultados</b>' +
+      html = '<div class="no-results"><div class="big"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></div><b>Sin resultados</b>' +
         '<p class="small muted">No encontramos “' + U.escapeHTML(inp.value.trim()) + '”. Prueba con otro nombre o en chino.</p></div>';
     }
     root.innerHTML = html;
@@ -265,7 +265,7 @@
       return '<img src="' + U.escapeHTML(d.image_url) + '" alt="' + U.escapeHTML(d.name_es) + '" loading="lazy" onerror="this.remove()" />';
     }
     const ch = (d.name_zh || "").trim().charAt(0);
-    return '<span class="ph-zh">' + U.escapeHTML(ch || "🥡") + "</span>";
+    return '<span class="ph-zh">' + U.escapeHTML(ch || "餐") + "</span>";
   }
 
   function dishCardHTML(d) {
@@ -336,7 +336,7 @@
           "</div>" +
           '<div class="cart-line-right">' +
           rightPrice +
-          '<button type="button" class="cart-line-remove" data-del="' + U.escapeHTML(it.dishId) + '" aria-label="Quitar">🗑</button>' +
+          '<button type="button" class="cart-line-remove" data-del="' + U.escapeHTML(it.dishId) + '" aria-label="Quitar">✕</button>' +
           "</div></div>"
         );
       })
@@ -414,6 +414,8 @@
     if (st) st.textContent = "";
     const b = $("#locBtn");
     if (b) b.disabled = false;
+    const u = $("#custLocUrl");
+    if (u) u.value = "";
   }
   // 根据“自取/配送”切换显示：自取显示取餐号，配送显示姓名+地址
   function applyOrderTypeUI() {
@@ -467,28 +469,28 @@
       });
     });
 
-    // “用我的当前位置”：生成 Google Maps 链接（配送必填）
+    // “用我的当前位置”：生成 Google Maps 链接（配送可选）
     $("#locBtn").addEventListener("click", () => {
       const st = $("#locStatus");
       const btn = $("#locBtn");
       if (!navigator.geolocation) {
-        st.textContent = "Este navegador no soporta ubicación. Escribe la dirección por favor.";
+        st.textContent = "Tu navegador no permite la ubicación automática (o no estás en una conexión segura). Puedes pegar un enlace de Google Maps o escribir tu dirección con claridad.";
         return;
       }
       btn.disabled = true;
-      st.textContent = "⏳ Obteniendo tu ubicación…";
+      st.textContent = "Obteniendo tu ubicación…";
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const lat = pos.coords.latitude.toFixed(6);
           const lng = pos.coords.longitude.toFixed(6);
           state.locationUrl = "https://maps.google.com/?q=" + lat + "," + lng;
-          st.innerHTML = '✅ Ubicación obtenida — <a href="' + state.locationUrl + '" target="_blank" rel="noopener">ver en el mapa</a>';
+          st.innerHTML = '✓ Ubicación obtenida — <a href="' + state.locationUrl + '" target="_blank" rel="noopener">ver en el mapa</a>';
           btn.disabled = false;
         },
         () => {
           state.locationUrl = null;
           btn.disabled = false;
-          st.textContent = "No pudimos obtener tu ubicación (permiso denegado o sin señal). Inténtalo de nuevo o escribe tu dirección.";
+          st.textContent = "No pudimos obtener tu ubicación (permiso denegado o sin señal). Puedes pegar un enlace de Google Maps o escribir tu dirección con claridad.";
         },
         { enableHighAccuracy: true, timeout: 12000 }
       );
@@ -512,8 +514,9 @@
           return;
         }
       }
-      // 配送：需要“地址 + 当前位置”两项
+      // 配送：需要地址；位置链接可选（手动输入优先，其次自动定位；皆空则省略 Ubicación）
       let address = "";
+      let location = null;
       if (state.orderType === "despacho") {
         address = $("#custAddr").value.trim();
         if (!address) {
@@ -521,11 +524,17 @@
           $("#custAddr").focus();
           return;
         }
-        if (!state.locationUrl) {
-          alert("Por favor toca “Usar mi ubicación actual” para enviar también tu ubicación."); // eslint-disable-line no-alert
-          $("#locBtn").focus();
-          return;
+        const locInput = $("#custLocUrl");
+        const manualLoc = locInput ? locInput.value.trim() : "";
+        if (manualLoc) {
+          if (/^https?:\/\//i.test(manualLoc)) {
+            location = manualLoc;
+          } else {
+            const st = $("#locStatus");
+            if (st) st.textContent = "El enlace pegado no es válido (debe empezar con http:// o https://). Se enviará sin ubicación.";
+          }
         }
+        if (!location) location = state.locationUrl;
       }
       const note = $("#custNote").value.trim();
 
@@ -537,7 +546,7 @@
         } else {
           submitting = true;
           btn.disabled = true;
-          btn.textContent = "⏳ Asignando número…";
+          btn.textContent = "Asignando número…";
           let got = null;
           try {
             got = await allocateOrderNumber();
@@ -569,7 +578,7 @@
         name: name,
         type: state.orderType === "despacho" ? "Despacho a domicilio" : "Retiro en local",
         address: address,
-        location: state.locationUrl,
+        location: location,
         note: note,
         orderNumber: orderNumber,
         totalCLP: isRetiro ? cartOrderAmount() : null,

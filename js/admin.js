@@ -93,7 +93,7 @@
       }
       const url = client.storage.from("dish-images").getPublicUrl(path).data.publicUrl;
       setDishImageValue(url);
-      setImgStatus("✅ 上传成功，已自动填入（保存菜品后生效）");
+      setImgStatus("上传成功，已自动填入（保存菜品后生效）");
     } catch (e) {
       toast("上传出错：" + errMsg(e), "err");
       setImgStatus("");
@@ -294,7 +294,7 @@
           await saveDineinOnlyIds();
         }
       }
-      toast("分类已保存 ✅");
+      toast("分类已保存");
       await refresh();
     } catch (e) { toast(errMsg(e), "err"); }
   }
@@ -449,7 +449,7 @@
     const tmp = ordered[idx]; ordered[idx] = ordered[t]; ordered[t] = tmp;
     try {
       await renumberCategory(d.category_id, ordered);
-      toast("顺序已更新 ✅");
+      toast("顺序已更新");
       await refresh();
     } catch (e) { toast(errMsg(e), "err"); }
   }
@@ -460,7 +460,7 @@
     const ordered = displayOrderFor(d.category_id);
     try {
       await renumberCategory(d.category_id, ordered);
-      toast("顺序已更新 ✅");
+      toast("顺序已更新");
       await refresh();
     } catch (e) { toast(errMsg(e), "err"); }
   }
@@ -585,12 +585,12 @@
     try {
       if (editingDishId) {
         await client.from("dishes").update(payload).eq("id", editingDishId);
-        toast("菜品已保存 ✅（可继续修改；按 Esc/空格 或 ✕ 关闭）");
+        toast("菜品已保存（可继续修改；按 Esc/空格 或点右上角关闭按钮）");
       } else {
         const { data: ins, error: insErr } = await client.from("dishes").insert(payload).select();
         if (insErr) throw insErr;
         editingDishId = ins && ins[0] ? ins[0].id : editingDishId;
-        toast("菜品已添加 ✅（可继续录入下一道，或按 Esc/空格 关闭）");
+        toast("菜品已添加（可继续录入下一道，或按 Esc/空格 关闭）");
       }
       await refresh();
       editingSnapshot = currentFormSnapshot();
@@ -638,7 +638,7 @@
       await Promise.all(
         cats.map((c) => client.from("categories").update({ sort_order: c.sort_order }).eq("id", c.id))
       );
-      toast("分类顺序已更新 ✅");
+      toast("分类顺序已更新");
     } catch (e) {
       toast(errMsg(e), "err");
       await refresh();
@@ -745,7 +745,7 @@
     }
     try {
       await renumberCategory(catId, ordered);
-      toast("顺序已更新 ✅");
+      toast("顺序已更新");
       await refresh();
     } catch (e) {
       toast(errMsg(e), "err");
@@ -824,7 +824,7 @@
     try {
       const { error } = await client.from("dishes").update({ price_clp: value }).eq("id", id);
       if (error) throw error;
-      toast("外卖价已保存 ✅");
+      toast("外卖价已保存");
       await refresh();
     } catch (e) { toast(errMsg(e), "err"); await refresh(); }
   }
@@ -837,7 +837,7 @@
       const { error } = await client.from("settings").upsert({ key: "dinein_prices", value: JSON.stringify(map) }, { onConflict: "key" });
       if (error) throw error;
       settingsMap.dinein_prices = JSON.stringify(map);
-      toast("堂食价已保存 ✅");
+      toast("堂食价已保存");
       renderDrinks();
     } catch (e) { toast(errMsg(e), "err"); }
   }
@@ -867,7 +867,7 @@
           client.from("settings").upsert({ key: key, value: value }, { onConflict: "key" })
         )
       );
-      toast("店铺设置已保存 ✅");
+      toast("店铺设置已保存");
       await refresh();
     } catch (err) { toast(errMsg(err), "err"); }
   }
@@ -903,7 +903,7 @@
       if (error) throw error;
       input.value = "";
       await loadNumStatus();
-      toast("已把号码设为 #" + data + "，下一个顾客将是 #" + (Number(data) + 1) + " ✅");
+      toast("已把号码设为 #" + data + "，下一个顾客将是 #" + (Number(data) + 1));
     } catch (e) {
       toast("修改失败：" + numRpcError(e), "err");
     }
@@ -915,7 +915,7 @@
       const { error } = await client.rpc("reset_order_number");
       if (error) throw error;
       await loadNumStatus();
-      toast("已重置为 0，下一个顾客将从 #1 开始 ✅");
+      toast("已重置为 0，下一个顾客将从 #1 开始");
     } catch (e) {
       toast("重置失败：" + numRpcError(e), "err");
     }

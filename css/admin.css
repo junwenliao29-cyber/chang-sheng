@@ -45,6 +45,7 @@ body {
 /* 标签页 */
 .tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
 .tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 1px solid var(--line); background: #fff; color: var(--ink);
   border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
 }
@@ -114,7 +115,7 @@ textarea { resize: vertical; min-height: 72px; }
 }
 .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); }
 .modal-head h3 { margin: 0; font-size: 17px; }
-.modal-head .x { border: none; background: #f1ebe2; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 15px; }
+.modal-head .x { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; background: #f1ebe2; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 15px; }
 .modal-body { padding: 18px 20px; }
 .modal-foot { padding: 0 20px 20px; display: flex; gap: 10px; justify-content: flex-end; }
 
@@ -132,7 +133,7 @@ textarea { resize: vertical; min-height: 72px; }
 /* 登录页 */
 .auth-box { max-width: 400px; margin: 70px auto; }
 .auth-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 30px 28px; box-shadow: 0 12px 34px rgba(90,60,20,.1); }
-.auth-card .logo { font-size: 40px; text-align: center; color: var(--red); }
+.auth-card .logo { height: 62px; display: flex; align-items: center; justify-content: center; color: var(--red); }
 .auth-card h1 { text-align: center; font-size: 20px; margin: 6px 0 2px; }
 .auth-card .sub { text-align: center; color: var(--muted); font-size: 13px; margin: 0 0 20px; }
 .auth-card .field { margin-bottom: 13px; }
@@ -172,7 +173,7 @@ textarea { resize: vertical; min-height: 72px; }
   transition: border-color .12s ease, background .12s ease;
 }
 .dropzone:hover, .dropzone.dragover { border-color: var(--red); background: #fff6f4; }
-.dropzone .dz-icon { font-size: 28px; line-height: 1; }
+.dropzone .dz-icon { display: flex; align-items: center; font-size: 28px; line-height: 1; color: var(--red); }
 .img-preview {
   width: 110px; height: 110px; object-fit: cover;
   border-radius: 10px; border: 1px solid var(--line); background: #f7f1e7;
@@ -232,7 +233,14 @@ textarea { resize: vertical; min-height: 72px; }
 }
 /* ================= 菜单范围切换（外卖 / 堂食专属） ================= */
 .scope-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-.scope-btn { border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.scope-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 9px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
 .scope-btn:hover:not(.active) { border-color: var(--red); color: var(--red); }
 .scope-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
 @media (max-width: 700px) { .scope-btn { flex: 1 1 auto; text-align: center; } }
+
+/* ================= 线性图标（inline SVG，替代 emoji） ================= */
+.ico { display: inline-block; width: 1.05em; height: 1.05em; flex: none; vertical-align: -0.16em; fill: none; stroke: currentColor; }
+h2 .ico { color: var(--red); }
+.auth-card .logo .ico { width: 48px; height: 48px; vertical-align: 0; }
+.modal-head .x .ico { width: 15px; height: 15px; vertical-align: 0; }
+.dropzone .dz-icon .ico { width: 30px; height: 30px; vertical-align: 0; }
