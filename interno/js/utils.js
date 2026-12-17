@@ -51,7 +51,7 @@ window.Utils = (function () {
     if (info.orderNumber) msg += "\nNº de pedido: *#" + info.orderNumber + "*";
     if (info.address) msg += "\nDirección: " + info.address;
     if (info.location) msg += "\nUbicación: " + info.location;
-    if (info.note) msg += "\nNota: " + info.note;
+    if (info.note) msg += "\n*Nota: " + info.note + "*";
     msg += "\n\n¡Gracias!";
     return msg;
   }

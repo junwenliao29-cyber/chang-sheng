@@ -474,7 +474,7 @@
       const st = $("#locStatus");
       const btn = $("#locBtn");
       if (!navigator.geolocation) {
-        st.textContent = "Tu navegador no permite la ubicación automática (o no estás en una conexión segura). Puedes pegar un enlace de Google Maps o escribir tu dirección con claridad.";
+        st.textContent = "No se puede usar la ubicación en este navegador (o no estás en una conexión segura). Escribe tu dirección arriba y toca “Enviar pedido por WhatsApp”.";
         return;
       }
       btn.disabled = true;
@@ -490,11 +490,15 @@
         () => {
           state.locationUrl = null;
           btn.disabled = false;
-          st.textContent = "No pudimos obtener tu ubicación (permiso denegado o sin señal). Puedes pegar un enlace de Google Maps o escribir tu dirección con claridad.";
+          st.textContent = "No se pudo obtener tu ubicación (permiso denegado o sin señal). Escribe tu dirección arriba y toca “Enviar pedido por WhatsApp”.";
         },
         { enableHighAccuracy: true, timeout: 12000 }
       );
     });
+
+    // 显式兜底：无法定位时，点此直接聚焦地址输入框（只写地址即可下单）
+    const skipBtn = $("#locSkipBtn");
+    if (skipBtn) skipBtn.addEventListener("click", () => { $("#custAddr").focus(); });
 
     // 提交订单
     let submitting = false;

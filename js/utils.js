@@ -50,7 +50,7 @@ window.Utils = (function () {
       "\nTipo: " + (info.type || "");
     if (info.address) msg += "\nDirección: " + info.address;
     if (info.location) msg += "\nUbicación: " + info.location;
-    if (info.note) msg += "\nNota: " + info.note;
+    if (info.note) msg += "\n*Nota: " + info.note + "*";
     msg += "\n\nEl total y tu pedido te los confirmamos por WhatsApp. ¡Gracias!";
     return msg;
   }
