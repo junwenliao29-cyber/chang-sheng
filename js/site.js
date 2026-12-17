@@ -12,6 +12,7 @@
   const state = {
     orderType: "retiro", // retiro | despacho
     locationUrl: null,   // despacho 的“当前位置”Google Maps 链接
+    addressOnly: false,  // 只用地址、不用定位
   };
   let lastOrderNumber = null; // 记住本次取餐号：顾客改单重发时沿用同一号码
   let justSent = false;       // 下单成功后清空购物车并显示感谢语
@@ -410,12 +411,13 @@
   /* ---------------- 下单表单：自取=取餐号 / 配送=名字 ---------------- */
   function resetLocation() {
     state.locationUrl = null;
+    state.addressOnly = false;
     const st = $("#locStatus");
     if (st) st.textContent = "";
     const b = $("#locBtn");
     if (b) b.disabled = false;
-    const u = $("#custLocUrl");
-    if (u) u.value = "";
+    const chk = $("#addressOnlyChk");
+    if (chk) chk.checked = false;
   }
   // 根据“自取/配送”切换显示：自取显示取餐号，配送显示姓名+地址
   function applyOrderTypeUI() {
@@ -484,6 +486,9 @@
           const lat = pos.coords.latitude.toFixed(6);
           const lng = pos.coords.longitude.toFixed(6);
           state.locationUrl = "https://maps.google.com/?q=" + lat + "," + lng;
+          state.addressOnly = false;
+          const chk = $("#addressOnlyChk");
+          if (chk) chk.checked = false;
           st.innerHTML = '✓ Ubicación obtenida — <a href="' + state.locationUrl + '" target="_blank" rel="noopener">ver en el mapa</a>';
           btn.disabled = false;
         },
@@ -496,9 +501,19 @@
       );
     });
 
-    // 显式兜底：无法定位时，点此直接聚焦地址输入框（只写地址即可下单）
-    const skipBtn = $("#locSkipBtn");
-    if (skipBtn) skipBtn.addEventListener("click", () => { $("#custAddr").focus(); });
+    // 「仅用地址」：勾选后不再要求定位，只发送地址
+    const addrOnly = $("#addressOnlyChk");
+    if (addrOnly) addrOnly.addEventListener("change", () => {
+      state.addressOnly = !!addrOnly.checked;
+      const st = $("#locStatus");
+      if (state.addressOnly) {
+        state.locationUrl = null;
+        if (st) st.textContent = "Solo enviaremos tu dirección.";
+        $("#custAddr").focus();
+      } else if (st) {
+        st.textContent = "";
+      }
+    });
 
     // 提交订单
     let submitting = false;
@@ -518,7 +533,7 @@
           return;
         }
       }
-      // 配送：需要地址；位置链接可选（手动输入优先，其次自动定位；皆空则省略 Ubicación）
+      // 配送：需要地址；位置可选（仅自动定位；勾选「仅用地址」时省略 Ubicación）
       let address = "";
       let location = null;
       if (state.orderType === "despacho") {
@@ -528,17 +543,7 @@
           $("#custAddr").focus();
           return;
         }
-        const locInput = $("#custLocUrl");
-        const manualLoc = locInput ? locInput.value.trim() : "";
-        if (manualLoc) {
-          if (/^https?:\/\//i.test(manualLoc)) {
-            location = manualLoc;
-          } else {
-            const st = $("#locStatus");
-            if (st) st.textContent = "El enlace pegado no es válido (debe empezar con http:// o https://). Se enviará sin ubicación.";
-          }
-        }
-        if (!location) location = state.locationUrl;
+        if (!state.addressOnly) location = state.locationUrl;
       }
       const note = $("#custNote").value.trim();
 

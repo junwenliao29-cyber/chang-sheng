@@ -48,7 +48,7 @@ window.Utils = (function () {
     }
     msg += "\n\n" + (info.orderNumber ? "Nº de pedido: *#" + info.orderNumber + "*" : "Nombre: " + (info.name || "")) +
       "\nTipo: " + (info.type || "");
-    if (info.address) msg += "\nDirección: " + info.address;
+    if (info.address) msg += "\n*Dirección: " + info.address + "*";
     if (info.location) msg += "\nUbicación: " + info.location;
     if (info.note) msg += "\n*Nota: " + info.note + "*";
     msg += "\n\nEl total y tu pedido te los confirmamos por WhatsApp. ¡Gracias!";
