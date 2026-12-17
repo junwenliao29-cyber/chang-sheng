@@ -248,7 +248,6 @@
       renderDishFilter();
       renderDishes();
       renderDrinks();
-      renderDineinCustom();
       renderSettingsForm();
     } catch (e) {
       toast(errMsg(e), "err");
@@ -285,7 +284,8 @@
     if (!es) { toast("请填写分类的西语名", "err"); return; }
     try {
       if (id) {
-        await client.from("categories").update({ name_es: es, name_zh: zh, sort_order: sort }).eq("id", id);
+        const { error } = await client.from("categories").update({ name_es: es, name_zh: zh, sort_order: sort }).eq("id", id);
+        if (error) throw error;
       } else {
         const { data: ins, error } = await client.from("categories").insert({ name_es: es, name_zh: zh, sort_order: sort }).select();
         if (error) throw error;
@@ -303,7 +303,8 @@
     const name = row.querySelector(".cat-es").value.trim() || "该分类";
     if (!confirm("确定删除分类“" + name + "”？\n其下所有菜品也会一并删除！")) return;
     try {
-      await client.from("categories").delete().eq("id", id);
+      const { error } = await client.from("categories").delete().eq("id", id);
+      if (error) throw error;
       if (isDineinOnlyCat(id)) {
         dineinOnlyIds = dineinOnlyIds.filter((x) => x !== id);
         await saveDineinOnlyIds();
@@ -437,7 +438,9 @@
     const updates = ordered.map((d, i) =>
       client.from("dishes").update({ sort_order: i + 1 }).eq("id", d.id)
     );
-    await Promise.all(updates);
+    const results = await Promise.all(updates);
+    const failed = results.find((r) => r && r.error);
+    if (failed) throw failed.error;
   }
   async function moveDish(id, dir) {
     const d = dishes.find((x) => x.id === id);
@@ -584,7 +587,8 @@
     };
     try {
       if (editingDishId) {
-        await client.from("dishes").update(payload).eq("id", editingDishId);
+        const { error: updErr } = await client.from("dishes").update(payload).eq("id", editingDishId);
+        if (updErr) throw updErr;
         toast("菜品已保存（可继续修改；按 Esc/空格 或点右上角关闭按钮）");
       } else {
         const { data: ins, error: insErr } = await client.from("dishes").insert(payload).select();
@@ -601,7 +605,8 @@
     const d = dishes.find((x) => x.id === id);
     if (!confirm("确定删除菜品“" + (d ? d.name_es : "") + "”？")) return;
     try {
-      await client.from("dishes").delete().eq("id", id);
+      const { error } = await client.from("dishes").delete().eq("id", id);
+      if (error) throw error;
       toast("菜品已删除");
       await refresh();
     } catch (e) { toast(errMsg(e), "err"); }
@@ -862,11 +867,13 @@
       ["announcement", $("#set_announcement").value.trim()],
     ];
     try {
-      await Promise.all(
+      const results = await Promise.all(
         entries.map(([key, value]) =>
           client.from("settings").upsert({ key: key, value: value }, { onConflict: "key" })
         )
       );
+      const failed = results.find((r) => r && r.error);
+      if (failed) throw failed.error;
       toast("店铺设置已保存");
       await refresh();
     } catch (err) { toast(errMsg(err), "err"); }
@@ -955,7 +962,7 @@
         });
         if (t.getAttribute("data-tab") === "stats") loadStats();
         else if (t.getAttribute("data-tab") === "num") loadNumStatus();
-        else if (t.getAttribute("data-tab") === "drinks") { renderDrinks(); renderDineinCustom(); }
+        else if (t.getAttribute("data-tab") === "drinks") renderDrinks();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
